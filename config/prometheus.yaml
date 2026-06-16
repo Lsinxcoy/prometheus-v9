@@ -1,0 +1,46 @@
+store:
+  db_path: "data/prometheus_v9.db"
+  wal_mode: true
+  cache_size_mb: 64
+
+vector:
+  model_name: "all-MiniLM-L6-v2"
+  dimension: 384
+  cache_size: 10000
+
+search:
+  rrf_k: 60
+  mmr_lambda: 0.5
+  max_results: 20
+
+evolution:
+  population_size: 20
+  max_generations: 100
+  mutation_rate: 0.3
+  crossover_rate: 0.7
+  elite_ratio: 0.1
+  fitness_threshold: 0.95
+  max_stagnation: 20
+
+safety:
+  circuit_breaker_threshold: 5
+  circuit_breaker_timeout: 60
+  safe_harbor_threshold: 0.7
+  enable_plan_validation: true
+
+governance:
+  autonomy_level: 1
+  initiative_enabled: true
+  initiative_max_per_day: 3
+  initiative_max_steps: 15
+
+llm:
+  api_base: "https://openrouter.ai/api/v1"
+  model: "qwen/qwen3-235b-a22b:free"
+  temperature: 0.7
+  timeout: 60
+
+dashboard:
+  host: "0.0.0.0"
+  port: 8082
+  enable: true

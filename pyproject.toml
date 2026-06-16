@@ -1,0 +1,48 @@
+[build-system]
+requires = ["setuptools>=68.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "prometheus-v9"
+version = "9.0.0"
+description = "Self-Evolving AI Agent Memory Platform"
+requires-python = ">=3.11"
+license = {text = "MIT"}
+authors = [{name = "Lsinxcoy"}]
+
+dependencies = [
+    "numpy>=1.24",
+    "networkx>=3.1",
+    "sentence-transformers>=2.2",
+    "fastapi>=0.104",
+    "uvicorn>=0.24",
+    "typer>=0.9",
+    "rich>=13.0",
+    "pydantic>=2.0",
+    "pyyaml>=6.0",
+]
+
+[project.optional-dependencies]
+mcp = ["mcp>=0.9"]
+dev = [
+    "pytest>=7.4",
+    "pytest-cov>=4.1",
+    "ruff>=0.1",
+]
+
+[project.scripts]
+prometheus = "prometheus_v9.cli:app"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.ruff]
+target-version = "py311"
+line-length = 100
+select = ["E", "F", "W", "I", "N", "UP", "B", "SIM"]
+ignore = ["E501"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+addopts = "-v --tb=short"
